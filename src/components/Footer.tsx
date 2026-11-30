@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -16,17 +16,6 @@ export default function Footer() {
             Premium sublimation printing, custom sportswear, and custom patches.
             Manufacturing excellence from Pakistan to the world.
           </p>
-          <div className="flex gap-4 mt-8">
-            {[Facebook, Instagram, MessageCircle].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="w-12 h-12 rounded-full bg-white/5 hover:bg-accent hover:text-primary flex items-center justify-center transition-colors duration-300"
-              >
-                <Icon className="w-5 h-5" />
-              </a>
-            ))}
-          </div>
         </div>
 
         <div>
