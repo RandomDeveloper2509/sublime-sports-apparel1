@@ -16,7 +16,7 @@ export default function SublimationHighlight() {
       
       <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Speciality</motion.span>
+          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Specialty</motion.span>
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="font-heading text-4xl md:text-6xl font-extrabold mt-4 leading-tight">
             Professional <span className="text-gradient-gold">Sublimation</span> Printing
           </motion.h2>
@@ -100,7 +100,7 @@ export default function SublimationHighlight() {
           <div className="absolute -bottom-40 left-0 right-0 w-full rounded-2xl glass p-4 z-10">
             <p className="text-xs text-white/80 leading-relaxed text-center max-w-4xl mx-auto">
               <span className="text-accent font-bold">Purchase Straight from the Manufacturer</span><br /><br />
-              Don't overpay—go right to the source! We're the manufacturer, delivering high-end, custom sportswear at incredible value. Skip the middlemen and hidden fees for pro-grade gear designed your way. Hurry, our special offer is available for a limited time only!
+              Don't overpay—go right to the source! We're the manufacturer, delivering high-end, custom sportswear at incredible value. Skip the middlemen and hidden fees for pro-grade gear designed your way. Request a free quote today for factory-direct pricing with zero middleman markups.
             </p>
           </div>
         </motion.div>

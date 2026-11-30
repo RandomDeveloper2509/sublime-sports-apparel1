@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, Facebook, Instagram, MessageCircle } from "lucide-
 export default function Footer() {
   return (
     <footer className="bg-primary text-white pt-24 pb-12 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 md:grid-cols-2 gap-16">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.2fr_0.9fr_0.9fr_1fr_1.1fr] md:grid-cols-2 gap-12">
         <div>
           <div className="flex items-center gap-3 mb-8">
             <img
@@ -38,7 +38,16 @@ export default function Footer() {
             <li><a href="/#about" className="hover:text-accent transition-colors">About Us</a></li>
             <li><a href="/patches" className="hover:text-accent transition-colors">Patches</a></li>
             <li><a href="/#contact" className="hover:text-accent transition-colors">Contact</a></li>
-            <li><a href="/terms-of-service" className="hover:text-accent transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-heading font-bold text-lg mb-8">Policies</h4>
+          <ul className="space-y-4 text-white/50 text-sm">
+            <li><a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="/shipping-delivery-policy" className="hover:text-accent transition-colors">Shipping &amp; Delivery Policy</a></li>
+            <li><a href="/return-refund-policy" className="hover:text-accent transition-colors">Return &amp; Refund Policy</a></li>
           </ul>
         </div>
 
@@ -84,8 +93,11 @@ export default function Footer() {
         <p className="text-white/30 text-xs">
           © {new Date().getFullYear()} Sublime Sports Apparel. All rights reserved. · Karachi, Pakistan
         </p>
-        <div className="flex gap-8 text-white/30 text-xs">
-          <a href="/terms-of-service" className="hover:text-accent transition-colors">Terms of Service</a>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/30 text-xs">
+          <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a>
+          <a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</a>
+          <a href="/shipping-delivery-policy" className="hover:text-accent transition-colors">Shipping &amp; Delivery Policy</a>
+          <a href="/return-refund-policy" className="hover:text-accent transition-colors">Return &amp; Refund Policy</a>
         </div>
       </div>
     </footer>

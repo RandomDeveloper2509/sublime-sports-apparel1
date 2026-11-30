@@ -8,7 +8,7 @@ const products = [
   { title: "Soccer", desc: "Professional soccer uniforms.", img: "/images/soccercover.jpeg", count: "50 Designs", href: "/products/soccer" },
   { title: "Football", desc: "Custom football jerseys and gear.", img: "/images/newfootballcover.png", count: "50 Designs", href: "/products/football" },
   { title: "Ice Hockey", desc: "Premium ice hockey uniforms and jerseys.", img: "/images/icehockeycover.jpeg", count: "40 Designs", href: "/products/icehockey" },
-  { title: "Athletic Apparel", desc: "Tennis, Cycling, Running, Swimming", img: "/images/athleticapparelcover.jpeg", count: "32 Designs", href: "/products/athleticapparel" },
+  { title: "Athletic Apparel", desc: "Tennis, Cycling, Running, Swimming.", img: "/images/athleticapparelcover.jpeg", count: "32 Designs", href: "/products/athleticapparel" },
   { title: "Hoodies", desc: "Custom sublimated hoodies with vibrant designs.", img: "/images/hoodiescover.png", count: "36 Designs", href: "/products/sublimatedhoodies" },
   { title: "Sublimated T-Shirts & Polo", desc: "Premium sublimated t-shirts and polo shirts.", img: "/images/sublimatedthsirts&polocover.jpeg", count: "50 Designs", href: "/products/sublimatedtshirtpolo" },
   { title: "Wrestling Singlet", desc: "High-performance wrestling singlets for competition.", img: "/images/wrestlingsingletcover.jpeg", count: "28 Designs", href: "/products/wrestlingsinglet" },
@@ -21,12 +21,23 @@ export default function Products() {
   return (
     <section id="products" className="py-32 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div>
-            <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Products</motion.span>
+            <div className="flex flex-wrap items-center gap-3">
+              <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Products</motion.span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="btn-shimmer inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-accent text-xs font-bold uppercase tracking-[0.12em] border border-accent/40 shadow-gold-glow"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-accent" />
+                Pricing Starting From Just $12
+              </motion.span>
+            </div>
             <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-heading text-4xl md:text-6xl font-extrabold mt-4">Premium Gear for Every Sport</motion.h2>
           </div>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-primary/50 text-lg max-w-md mt-4 md:mt-0 font-playfair italic">
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-primary/50 text-lg max-w-md mt-2 md:mt-0 font-playfair italic">
             From football to basketball, we manufacture high-performance apparel tailored to your team's exact needs.
           </motion.p>
         </div>
