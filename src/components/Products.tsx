@@ -34,7 +34,7 @@ export default function Products() {
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
                 <span>
                   Pricing Starting From Just{" "}
-                  <span className="text-base sm:text-lg font-extrabold text-white">$12</span>
+                  <span className="text-sm font-bold">$12</span>
                 </span>
               </motion.span>
             </div>
