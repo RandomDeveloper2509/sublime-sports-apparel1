@@ -32,7 +32,10 @@ export default function Products() {
                 className="btn-shimmer inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-accent text-xs font-bold uppercase tracking-[0.12em] border border-accent/40 shadow-gold-glow"
               >
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
-                Pricing Starting From Just $12
+                <span>
+                  Pricing Starting From Just{" "}
+                  <span className="text-base sm:text-lg font-extrabold text-white">$12</span>
+                </span>
               </motion.span>
             </div>
             <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-heading text-4xl md:text-6xl font-extrabold mt-4">Premium Gear for Every Sport</motion.h2>

@@ -250,7 +250,7 @@ export default function PrivacyPolicyPage() {
       contact={{
         intro:
           "If you have questions, concerns, or requests regarding this Privacy Policy or the way we handle your personal information, please contact us:",
-        email: "jason@sublimesportsapparel.net",
+        email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [

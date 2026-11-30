@@ -251,7 +251,7 @@ export default function ReturnRefundPolicyPage() {
       contact={{
         intro:
           "For questions about returns, replacements, cancellations, or refunds, please contact us:",
-        email: "jason@sublimesportsapparel.net",
+        email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [
