@@ -21,29 +21,40 @@ export default function Products() {
   return (
     <section id="products" className="py-32 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Products</motion.span>
-              <motion.span
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="btn-shimmer inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-accent text-xs font-bold uppercase tracking-[0.12em] border border-accent/40 shadow-gold-glow"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-accent" />
-                <span>
-                  Pricing Starting From Just{" "}
-                  <span className="text-sm font-bold">$12</span>
-                </span>
-              </motion.span>
-            </div>
+            <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Products</motion.span>
             <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-heading text-4xl md:text-6xl font-extrabold mt-4">Premium Gear for Every Sport</motion.h2>
           </div>
           <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-primary/50 text-lg max-w-md mt-2 md:mt-0 font-playfair italic">
             From football to basketball, we manufacture high-performance apparel tailored to your team's exact needs.
           </motion.p>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-14 rounded-2xl bg-primary border border-accent/30 px-6 py-4 shadow-luxury flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left"
+        >
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold tracking-wider uppercase">
+            <span className="inline-flex items-center gap-2 text-accent font-bold">
+              <Sparkles className="w-4 h-4 flex-shrink-0" />
+              Pricing Starts at <span className="text-base font-extrabold">$12</span>
+            </span>
+            <span className="hidden sm:inline text-white/25">|</span>
+            <span className="text-white/80">
+              Final price varies by design, quantity, fabric &amp; shipping.
+            </span>
+          </div>
+          <a
+            href="#contact"
+            className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent to-yellow-600 text-primary text-xs font-extrabold uppercase tracking-wider hover:shadow-gold-glow transition-all duration-300 hover:scale-105 flex-shrink-0"
+          >
+            Contact Us for a Free Quote!
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((prod, i) => (
