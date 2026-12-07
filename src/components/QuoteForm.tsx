@@ -24,7 +24,7 @@ const contactInfo = [
   {
     icon: Clock,
     label: "Response Time",
-    value: "We reply within 1 business day.",
+    value: "We Respond to All Inquiries Within 24 Hours.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function QuoteForm() {
           <span className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Get Started</span>
           <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4 text-white">Request a Free Quote</h2>
           <p className="mt-6 text-white/60 text-lg max-w-2xl mx-auto">
-            Fill out the form below or reach us directly. We reply within 1 business day.
+            Fill out the form below or reach us directly. We Respond to All Inquiries Within 24 Hours.
           </p>
         </div>
 
