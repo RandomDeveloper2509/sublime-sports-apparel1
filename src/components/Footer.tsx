@@ -14,7 +14,7 @@ export default function Footer() {
           </div>
           <p className="text-white/50 text-sm leading-relaxed">
             Premium sublimation printing, custom sportswear, and custom patches.
-            Manufacturing excellence from Pakistan to the world.
+            Based in Brampton, Ontario, Canada, serving teams and businesses worldwide.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export default function Footer() {
             <li className="flex items-start gap-4">
               <Mail className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
               <a href="mailto:sales@sublimesportsapparel.net" className="hover:text-accent transition-colors">
-                sales@sublimesportsapparel.net
+                Email: sales@sublimesportsapparel.net
               </a>
             </li>
             <li className="flex items-start gap-4">
@@ -68,11 +68,7 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-4">
               <MapPin className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-              <span>
-                Industrial Area, Karachi,
-                <br />
-                Sindh, Pakistan
-              </span>
+              <span>Brampton, Ontario, Canada</span>
             </li>
           </ul>
         </div>
@@ -80,7 +76,7 @@ export default function Footer() {
 
       <div className="border-t border-white/5 mt-20 pt-8 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-white/30 text-xs">
-          © {new Date().getFullYear()} Sublime Sports Apparel. All rights reserved. · Karachi, Pakistan
+          © {new Date().getFullYear()} Sublime Sports Apparel · Brampton, Ontario, Canada
         </p>
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/30 text-xs">
           <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a>

@@ -40,7 +40,7 @@ export default function Products() {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold tracking-wider uppercase">
             <span className="inline-flex items-center gap-2 text-accent font-bold">
               <Sparkles className="w-4 h-4 flex-shrink-0" />
-              Pricing Starts at <span className="text-base font-extrabold">$12</span>
+              Pricing Starts at <span className="text-base font-extrabold">US$12</span>
             </span>
             <span className="hidden sm:inline text-white/25">|</span>
             <span className="text-white/80">

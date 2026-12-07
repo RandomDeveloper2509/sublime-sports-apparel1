@@ -85,6 +85,7 @@ export interface PolicyPageProps {
     intro: string;
     email: string;
     phone: string;
+    location?: string;
     website: string;
     closingNote?: string[];
   };
@@ -193,7 +194,7 @@ export default function PolicyPage({
             </h2>
             <p className="text-white/75 mb-8 leading-relaxed">{contact.intro}</p>
 
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <a
                 href={`mailto:${contact.email}`}
                 className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
@@ -219,6 +220,18 @@ export default function PolicyPage({
                   <div className="text-sm text-white/90">{contact.phone}</div>
                 </div>
               </a>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 border border-white/10">
+                <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[11px] uppercase tracking-wider text-white/45 font-semibold">
+                    Business Location
+                  </div>
+                  <div className="text-sm text-white/90">
+                    {contact.location || "Sublime Sports Apparel, Brampton, Ontario, Canada"}
+                  </div>
+                </div>
+              </div>
 
               <a
                 href={contact.website}

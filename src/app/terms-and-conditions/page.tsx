@@ -124,7 +124,7 @@ const sections: PolicySection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "We offer shipping to customers in the United States and other international destinations.",
+        text: "We offer shipping to customers in Canada, the United States, and other international destinations.",
       },
       {
         type: "paragraph",
@@ -272,7 +272,7 @@ const sections: PolicySection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "These Terms & Conditions shall be governed by the applicable laws of the jurisdiction in which Sublime Sports Apparel is legally established, subject to mandatory consumer protection laws that may apply to customers in other jurisdictions.",
+        text: "These Terms & Conditions shall be governed by the applicable laws of Ontario, Canada, where Sublime Sports Apparel is established, subject to mandatory consumer protection laws that may apply to customers in other jurisdictions.",
       },
     ],
   },
@@ -294,6 +294,7 @@ export default function TermsAndConditionsPage() {
           "For questions regarding these Terms & Conditions, quotations, orders, or our services, please contact us:",
         email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
+        location: "Sublime Sports Apparel, Brampton, Ontario, Canada",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [
           "Thank you for choosing Sublime Sports Apparel. We appreciate your business and look forward to serving you with quality custom apparel and patches.",

@@ -7,6 +7,7 @@ import Products from "@/components/Products";
 import Manufacturing from "@/components/Manufacturing";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Services from "@/components/Services";
+import HowOrderingWorks from "@/components/HowOrderingWorks";
 import QuoteForm from "@/components/QuoteForm";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
@@ -24,6 +25,7 @@ export default function Home() {
       <Manufacturing />
       <WhyChooseUs />
       <Services />
+      <HowOrderingWorks />
       <QuoteForm />
       <FAQ />
       <CTA />

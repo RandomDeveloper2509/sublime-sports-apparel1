@@ -5,6 +5,11 @@ import { CheckCircle, UploadCloud, Send, Mail, Phone, Clock, AlertCircle, Loader
 
 const contactInfo = [
   {
+    icon: Building,
+    label: "Business",
+    value: "Sublime Sports Apparel · Brampton, Ontario, Canada",
+  },
+  {
     icon: Mail,
     label: "Email",
     value: "sales@sublimesportsapparel.net",
@@ -17,14 +22,9 @@ const contactInfo = [
     href: "tel:+17133671479",
   },
   {
-    icon: Building,
-    label: "Manufacturing Facility",
-    value: "F.B Industrial area block 22 Gulberg town, Karachi, 75950 (Pakistan)",
-  },
-  {
     icon: Clock,
-    label: "Business Hours",
-    value: "Mon – Sat, 9:00 AM – 5:00 PM Central Standard Time (CST)",
+    label: "Response Time",
+    value: "We reply within 1 business day.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function QuoteForm() {
           <span className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Get Started</span>
           <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4 text-white">Request a Free Quote</h2>
           <p className="mt-6 text-white/60 text-lg max-w-2xl mx-auto">
-            Fill out the form below or reach us directly. Our team in Karachi, Pakistan will respond promptly with a quotation.
+            Fill out the form below or reach us directly. We reply within 1 business day.
           </p>
         </div>
 

@@ -252,6 +252,7 @@ export default function PrivacyPolicyPage() {
           "If you have questions, concerns, or requests regarding this Privacy Policy or the way we handle your personal information, please contact us:",
         email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
+        location: "Sublime Sports Apparel, Brampton, Ontario, Canada",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [
           "We appreciate your trust in Sublime Sports Apparel and are committed to handling your information responsibly.",

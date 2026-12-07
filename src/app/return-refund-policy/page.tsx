@@ -244,8 +244,8 @@ export default function ReturnRefundPolicyPage() {
       title="Return & Refund Policy"
       effectiveDate="November 30, 2026"
       intro={[
-        "At Sublime Sports Apparel, customer satisfaction and product quality are important to us. We take pride in producing custom apparel and patches according to our customers' requirements and approved designs.",
-        "Because our products are individually customized, certain conditions apply to returns, exchanges, replacements, and refunds. Please review this policy before placing an order.",
+        "At Sublime Sports Apparel, customer satisfaction and product quality are important to us. We take pride in producing custom apparel and patches according to our customers' requirements and approved mockups.",
+        "All items are custom-made, so we can't accept returns or exchanges for change of mind or sizing errors. If your order arrives misprinted, damaged or different from your approved mockup, contact us within 7 days of delivery with photos, and we will reprint or refund the affected items.",
       ]}
       sections={sections}
       contact={{
@@ -253,6 +253,7 @@ export default function ReturnRefundPolicyPage() {
           "For questions about returns, replacements, cancellations, or refunds, please contact us:",
         email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
+        location: "Sublime Sports Apparel, Brampton, Ontario, Canada",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [
           "Thank you for choosing Sublime Sports Apparel. We value your business and remain committed to providing quality custom products and reliable customer service.",

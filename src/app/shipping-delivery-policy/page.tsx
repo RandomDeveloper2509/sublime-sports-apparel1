@@ -35,8 +35,10 @@ const sections: PolicySection[] = [
       {
         type: "list",
         items: [
-          "Custom Apparel: Generally 3–4 weeks.",
-          "Custom Patches: Generally 2–3 weeks.",
+          "Custom Patches: 2–3 weeks after mockup approval.",
+          "Custom Apparel: 3–5 weeks after mockup approval.",
+          "Shipping: 5–10 business days via tracked courier.",
+          "Total Delivery: Typically 3–5 weeks from mockup approval.",
           "Express Orders: Rush production may be available upon request, depending on order quantity and production capacity.",
         ],
       },
@@ -52,7 +54,7 @@ const sections: PolicySection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "We offer shipping solutions to customers in the United States and other international destinations.",
+        text: "We offer tracked shipping solutions to customers in Canada, the United States, and other international destinations.",
       },
       {
         type: "paragraph",
@@ -78,11 +80,11 @@ const sections: PolicySection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "Delivery time depends on the destination, selected shipping method, and courier service.",
+        text: "Shipping typically takes 5–10 business days depending on the destination, selected shipping method, and courier service. All orders ship with tracking.",
       },
       {
         type: "paragraph",
-        text: "Please note that production time and shipping time are separate. The estimated delivery timeframe will be provided when the order is confirmed. Express shipping options may be available for customers with urgent delivery requirements.",
+        text: "Please note that production time and shipping time are separate. Total delivery is typically 3–5 weeks from mockup approval. Express shipping options may be available for customers with urgent delivery requirements.",
       },
     ],
   },
@@ -114,7 +116,7 @@ const sections: PolicySection[] = [
       },
       {
         type: "paragraph",
-        text: "Unless specifically confirmed in writing as included in the order price, customs duties, import taxes, and clearance charges are the responsibility of the customer. Customers are responsible for complying with applicable import regulations in their destination country.",
+        text: "Unless specifically confirmed in writing as included in the order price, customers outside Canada are responsible for any import duties, taxes, or customs clearance charges. Customers are responsible for complying with applicable import regulations in their destination country.",
       },
     ],
   },
@@ -239,6 +241,7 @@ export default function ShippingDeliveryPolicyPage() {
           "If you have questions about production timelines, shipping methods, delivery estimates, or tracking information, please contact our team:",
         email: "sales@sublimesportsapparel.net",
         phone: "+1 (713) 367-1479",
+        location: "Sublime Sports Apparel, Brampton, Ontario, Canada",
         website: "https://www.sublimesportsapparel.net",
         closingNote: [
           "We appreciate your trust in Sublime Sports Apparel and look forward to delivering quality custom apparel and patches to your team or business.",
