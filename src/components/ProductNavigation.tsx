@@ -23,16 +23,19 @@ export default function ProductNavigation() {
 
   return (
     <div className="w-full bg-primary text-white border-b border-white/10 pt-24">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide">
+      <div className="max-w-7xl mx-auto px-6 py-3">
+        <nav
+          aria-label="Product categories"
+          className="flex flex-wrap items-center justify-start lg:justify-center gap-x-5 gap-y-2"
+        >
           {productTypes.map((product) => {
             const isActive = pathname === product.href;
             return (
               <Link
                 key={product.href}
                 href={product.href}
-                className={`relative py-4 text-xs uppercase tracking-[0.16em] font-bold whitespace-nowrap transition-colors duration-200 ${
-                  isActive ? "text-accent" : "text-white/55 hover:text-white"
+                className={`relative py-2 text-[11px] uppercase tracking-[0.14em] font-bold whitespace-nowrap transition-colors duration-200 ${
+                  isActive ? "text-accent" : "text-white/60 hover:text-white"
                 }`}
               >
                 {product.name}
@@ -45,7 +48,7 @@ export default function ProductNavigation() {
               </Link>
             );
           })}
-        </div>
+        </nav>
       </div>
     </div>
   );

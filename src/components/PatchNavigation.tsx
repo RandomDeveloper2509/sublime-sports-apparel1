@@ -17,16 +17,19 @@ export default function PatchNavigation() {
 
   return (
     <div className="w-full bg-primary text-white border-b border-white/10 pt-24">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-8 overflow-x-auto scrollbar-hide">
+      <div className="max-w-7xl mx-auto px-6 py-3">
+        <nav
+          aria-label="Patch categories"
+          className="flex flex-wrap items-center justify-start md:justify-center gap-x-7 gap-y-2"
+        >
           {patchTypes.map((patch) => {
             const isActive = pathname === patch.href;
             return (
               <Link
                 key={patch.href}
                 href={patch.href}
-                className={`relative py-4 text-xs uppercase tracking-[0.16em] font-bold whitespace-nowrap transition-colors duration-200 ${
-                  isActive ? "text-accent" : "text-white/55 hover:text-white"
+                className={`relative py-2 text-[11px] uppercase tracking-[0.15em] font-bold whitespace-nowrap transition-colors duration-200 ${
+                  isActive ? "text-accent" : "text-white/60 hover:text-white"
                 }`}
               >
                 {patch.name} Patches
@@ -39,7 +42,7 @@ export default function PatchNavigation() {
               </Link>
             );
           })}
-        </div>
+        </nav>
       </div>
     </div>
   );
