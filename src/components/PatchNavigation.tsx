@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 const patchTypes = [
   { name: "Embroidered", href: "/patches/embroidered" },
@@ -15,27 +16,27 @@ export default function PatchNavigation() {
   const pathname = usePathname();
 
   return (
-    <div className="w-full bg-white border-b border-gray-200 pt-36">
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-          {patchTypes.map((patch, index) => {
+    <div className="w-full bg-primary text-white border-b border-white/10 pt-24">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex items-center gap-8 overflow-x-auto scrollbar-hide">
+          {patchTypes.map((patch) => {
             const isActive = pathname === patch.href;
             return (
-              <div key={patch.href} className="flex items-center">
-                <Link
-                  href={patch.href}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${
-                    isActive
-                      ? "bg-accent text-primary shadow-gold-glow"
-                      : "bg-gray-100 text-primary/70 hover:bg-gray-200 hover:text-primary"
-                  }`}
-                >
-                  {patch.name} Patches
-                </Link>
-                {index < patchTypes.length - 1 && (
-                  <div className="w-6 h-px bg-gray-300 mx-2 flex-shrink-0" />
+              <Link
+                key={patch.href}
+                href={patch.href}
+                className={`relative py-4 text-xs uppercase tracking-[0.16em] font-bold whitespace-nowrap transition-colors duration-200 ${
+                  isActive ? "text-accent" : "text-white/55 hover:text-white"
+                }`}
+              >
+                {patch.name} Patches
+                {isActive && (
+                  <motion.span
+                    layoutId="patchSubnavActive"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent"
+                  />
                 )}
-              </div>
+              </Link>
             );
           })}
         </div>

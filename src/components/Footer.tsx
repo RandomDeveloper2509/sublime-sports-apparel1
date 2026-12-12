@@ -1,38 +1,55 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white pt-24 pb-12 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.2fr_0.9fr_0.9fr_1fr_1.1fr] md:grid-cols-2 gap-12">
+    <footer className="bg-primary text-white border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-[1.4fr_0.8fr_0.9fr_0.9fr_1.1fr] md:grid-cols-2 gap-12">
+        {/* Brand Column */}
         <div>
-          <div className="flex items-center gap-3 mb-8">
+          <a href="/" className="inline-block mb-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/newlogo3.png"
               alt="Sublime Sports Apparel"
-              className="h-40 w-auto"
+              className="h-32 w-auto -my-4 object-contain"
             />
-          </div>
-          <p className="text-white/50 text-sm leading-relaxed">
+          </a>
+          <p className="text-white/55 text-sm leading-relaxed max-w-xs">
             Premium sublimation printing, custom sportswear, and custom patches.
             Based in Brampton, Ontario, Canada, serving teams and businesses worldwide.
           </p>
+          <div className="mt-6 pt-6 border-t border-white/10">
+            <a
+              href="/#contact"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent hover:text-yellow-300 transition-colors"
+            >
+              Start a Custom Order
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
 
+        {/* Navigation */}
         <div>
-          <h4 className="font-heading font-bold text-lg mb-8">Quick Links</h4>
-          <ul className="space-y-4 text-white/50 text-sm">
+          <h4 className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-white/40 mb-6">
+            Navigation
+          </h4>
+          <ul className="space-y-3.5 text-white/70 text-sm">
             <li><a href="/" className="hover:text-accent transition-colors">Home</a></li>
             <li><a href="/#products" className="hover:text-accent transition-colors">Products</a></li>
             <li><a href="/#sublimation" className="hover:text-accent transition-colors">Sublimation</a></li>
             <li><a href="/#about" className="hover:text-accent transition-colors">About Us</a></li>
-            <li><a href="/patches" className="hover:text-accent transition-colors">Patches</a></li>
+            <li><a href="/patches/embroidered" className="hover:text-accent transition-colors">Patches</a></li>
             <li><a href="/#contact" className="hover:text-accent transition-colors">Contact</a></li>
           </ul>
         </div>
 
+        {/* Policies */}
         <div>
-          <h4 className="font-heading font-bold text-lg mb-8">Policies</h4>
-          <ul className="space-y-4 text-white/50 text-sm">
+          <h4 className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-white/40 mb-6">
+            Policies
+          </h4>
+          <ul className="space-y-3.5 text-white/70 text-sm">
             <li><a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a></li>
             <li><a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</a></li>
             <li><a href="/shipping-delivery-policy" className="hover:text-accent transition-colors">Shipping &amp; Delivery Policy</a></li>
@@ -40,9 +57,12 @@ export default function Footer() {
           </ul>
         </div>
 
+        {/* Services */}
         <div>
-          <h4 className="font-heading font-bold text-lg mb-8">Services</h4>
-          <ul className="space-y-4 text-white/50 text-sm">
+          <h4 className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-white/40 mb-6">
+            Capabilities
+          </h4>
+          <ul className="space-y-3.5 text-white/55 text-sm">
             <li>Sublimation Printing</li>
             <li>Custom Sportswear</li>
             <li>Embroidery &amp; Digitizing</li>
@@ -51,38 +71,43 @@ export default function Footer() {
           </ul>
         </div>
 
+        {/* Contact */}
         <div>
-          <h4 className="font-heading font-bold text-lg mb-8">Contact Us</h4>
-          <ul className="space-y-6 text-white/50 text-sm">
-            <li className="flex items-start gap-4">
-              <Mail className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-              <a href="mailto:sales@sublimesportsapparel.net" className="hover:text-accent transition-colors">
+          <h4 className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-white/40 mb-6">
+            Contact Us
+          </h4>
+          <ul className="space-y-4 text-white/70 text-sm">
+            <li className="flex items-start gap-3">
+              <Mail className="w-4 h-4 text-accent mt-1 flex-shrink-0" />
+              <a href="mailto:sales@sublimesportsapparel.net" className="hover:text-accent transition-colors break-all">
                 Email: sales@sublimesportsapparel.net
               </a>
             </li>
-            <li className="flex items-start gap-4">
-              <Phone className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
+            <li className="flex items-start gap-3">
+              <Phone className="w-4 h-4 text-accent mt-1 flex-shrink-0" />
               <a href="tel:+17133671479" className="hover:text-accent transition-colors">
                 (713) 367-1479
               </a>
             </li>
-            <li className="flex items-start gap-4">
-              <MapPin className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
+            <li className="flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-accent mt-1 flex-shrink-0" />
               <span>Brampton, Ontario, Canada</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/5 mt-20 pt-8 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-white/30 text-xs">
-          © {new Date().getFullYear()} Sublime Sports Apparel · Brampton, Ontario, Canada
-        </p>
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/30 text-xs">
-          <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a>
-          <a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</a>
-          <a href="/shipping-delivery-policy" className="hover:text-accent transition-colors">Shipping &amp; Delivery Policy</a>
-          <a href="/return-refund-policy" className="hover:text-accent transition-colors">Return &amp; Refund Policy</a>
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-7 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white/40 text-xs tracking-wide">
+            © {new Date().getFullYear()} Sublime Sports Apparel · Brampton, Ontario, Canada
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/40 text-xs">
+            <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</a>
+            <a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</a>
+            <a href="/shipping-delivery-policy" className="hover:text-accent transition-colors">Shipping &amp; Delivery Policy</a>
+            <a href="/return-refund-policy" className="hover:text-accent transition-colors">Return &amp; Refund Policy</a>
+          </div>
         </div>
       </div>
     </footer>

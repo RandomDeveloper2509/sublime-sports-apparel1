@@ -14,32 +14,57 @@ const faqs = [
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-32 bg-secondary">
+    <section className="py-24 md:py-32 bg-white">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">FAQ</span>
-          <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4">Frequently Asked Questions</h2>
+        <div className="mb-14 pb-8 border-b border-black/10">
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-[1.5px] bg-accent" />
+            <span className="text-xs font-bold text-accent uppercase tracking-[0.24em]">FAQ</span>
+          </div>
+          <h2 className="font-heading text-4xl md:text-5xl font-extrabold mt-4 text-primary tracking-tight">
+            Frequently Asked Questions
+          </h2>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="bg-light-gray rounded-2xl shadow-sm overflow-hidden border border-black/5">
-              <button onClick={() => setOpen(open === i ? null : i)} className="w-full flex justify-between items-center p-8 text-left">
-                <span className="font-heading font-bold text-xl">{faq.q}</span>
-                <Plus className={`w-6 h-6 text-accent transition-transform duration-300 ${open === i ? 'rotate-45' : ''}`} />
-              </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                    <p className="px-8 pb-8 text-primary/60 leading-relaxed text-lg">{faq.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+        <div className="border-t border-black/10">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className="border-b border-black/10">
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex justify-between items-center py-7 text-left gap-6 cursor-pointer group"
+                >
+                  <span className="font-heading font-bold text-lg md:text-xl text-primary group-hover:text-accent transition-colors">
+                    {faq.q}
+                  </span>
+                  <Plus
+                    className={`w-5 h-5 text-accent flex-shrink-0 transition-transform duration-300 ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-7 text-primary/65 leading-relaxed text-base max-w-3xl">
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-

@@ -103,28 +103,33 @@ export default function PolicyPage({
     <main className="relative overflow-hidden bg-secondary min-h-screen">
       <Navbar />
 
-      {/* Hero Header */}
-      <section className="relative bg-primary text-white pt-40 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.14),transparent_60%)] pointer-events-none" />
-        <div className="relative max-w-5xl mx-auto px-6 text-center">
+      {/* Editorial Hero Header */}
+      <section className="relative bg-primary bg-editorial-grid-dark text-white pt-36 pb-20 border-b border-white/10">
+        <div className="relative max-w-5xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full border border-accent/30 text-accent text-xs font-semibold uppercase tracking-[0.25em]">
-              {eyebrow}
-            </span>
-            <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-white mt-6 mb-6 tracking-tight">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-accent" />
+              <span className="text-xs font-bold uppercase tracking-[0.24em] text-accent">
+                {eyebrow}
+              </span>
+            </div>
+
+            <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-white mt-5 mb-6 tracking-tight">
               {title}
             </h1>
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
-              <span className="w-2 h-2 rounded-full bg-accent" />
-              <span className="text-sm text-white/80 font-medium">
+
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 border border-white/15 bg-white/[0.04] mb-8">
+              <span className="w-1.5 h-1.5 bg-accent" />
+              <span className="text-xs uppercase tracking-[0.14em] text-white/80 font-semibold">
                 Effective Date: {effectiveDate}
               </span>
             </div>
-            <div className="max-w-3xl mx-auto space-y-4 text-white/70 text-base md:text-lg leading-relaxed">
+
+            <div className="max-w-3xl space-y-4 text-white/70 text-base md:text-lg leading-relaxed">
               {intro.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -136,21 +141,21 @@ export default function PolicyPage({
       {/* Policy Content */}
       <section className="py-20 bg-secondary">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="grid gap-6">
+          <div className="border-t border-l border-r border-black/10 bg-white">
             {sections.map((section, index) => {
               const Icon = iconMap[section.icon] || FileText;
               return (
                 <motion.article
                   key={section.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.25) }}
-                  className="bg-white rounded-2xl p-7 md:p-9 border border-black/5 shadow-luxury hover:shadow-lg transition-shadow duration-300"
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.2) }}
+                  className="p-7 md:p-10 border-b border-black/10"
                 >
-                  <div className="flex items-start gap-4 md:gap-5">
-                    <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Icon className="w-6 h-6 text-accent" />
+                  <div className="flex items-start gap-5">
+                    <div className="w-11 h-11 bg-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon className="w-5 h-5 text-accent" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h2 className="font-heading text-xl md:text-2xl font-bold text-primary mb-4">
@@ -163,7 +168,7 @@ export default function PolicyPage({
                               <ul key={bIdx} className="space-y-2.5 pl-1 my-3">
                                 {block.items.map((item, iIdx) => (
                                   <li key={iIdx} className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2.5 flex-shrink-0" />
+                                    <span className="w-1.5 h-1.5 bg-accent mt-2.5 flex-shrink-0" />
                                     <span className="text-primary/80">{item}</span>
                                   </li>
                                 ))}
@@ -181,13 +186,7 @@ export default function PolicyPage({
           </div>
 
           {/* Contact Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mt-12 bg-primary rounded-2xl p-8 md:p-10 text-white shadow-luxury border border-white/10"
-          >
+          <div className="mt-10 bg-primary p-8 md:p-10 text-white border border-accent/30">
             <h2 className="font-heading text-2xl md:text-3xl font-bold mb-4 flex items-center gap-3">
               <Mail className="w-6 h-6 text-accent flex-shrink-0" />
               {sections.length + 1}. Contact Us
@@ -197,11 +196,11 @@ export default function PolicyPage({
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <a
                 href={`mailto:${contact.email}`}
-                className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                className="flex items-center gap-3.5 p-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
               >
                 <Mail className="w-5 h-5 text-accent flex-shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-white/45 font-semibold">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/45 font-semibold">
                     Email
                   </div>
                   <div className="text-sm text-white/90 truncate">{contact.email}</div>
@@ -210,21 +209,21 @@ export default function PolicyPage({
 
               <a
                 href="tel:+17133671479"
-                className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                className="flex items-center gap-3.5 p-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
               >
                 <Phone className="w-5 h-5 text-accent flex-shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-white/45 font-semibold">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/45 font-semibold">
                     Phone
                   </div>
                   <div className="text-sm text-white/90">{contact.phone}</div>
                 </div>
               </a>
 
-              <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="flex items-center gap-3.5 p-4 bg-white/[0.04] border border-white/10">
                 <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-white/45 font-semibold">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/45 font-semibold">
                     Business Location
                   </div>
                   <div className="text-sm text-white/90">
@@ -237,11 +236,11 @@ export default function PolicyPage({
                 href={contact.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                className="flex items-center gap-3.5 p-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
               >
                 <Globe className="w-5 h-5 text-accent flex-shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-white/45 font-semibold">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/45 font-semibold">
                     Website
                   </div>
                   <div className="text-sm text-white/90 truncate">
@@ -258,7 +257,7 @@ export default function PolicyPage({
                 ))}
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 

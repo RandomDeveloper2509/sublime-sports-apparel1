@@ -1,6 +1,7 @@
 "use client";
-import { motion } from "framer-motion";
-import { ArrowRight, Droplet, Wind, Palette, Layers } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Droplet, Wind, Palette, Layers, CheckCircle2 } from "lucide-react";
 
 const benefits = [
   { icon: Palette, title: "Limitless Designs", desc: "All-over print capabilities with any color, pattern, or gradient." },
@@ -9,103 +10,166 @@ const benefits = [
   { icon: Layers, title: "Lightweight Feel", desc: "Zero added weight. The design becomes part of the fabric." },
 ];
 
-export default function SublimationHighlight() {
-  return (
-    <section id="sublimation" className="py-32 bg-primary text-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl"></div>
-      
-      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Our Specialty</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="font-heading text-4xl md:text-6xl font-extrabold mt-4 leading-tight">
-            Professional <span className="text-gradient-gold">Sublimation</span> Printing
-          </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="mt-8 text-lg text-white/60 leading-relaxed">
-            Sublimation is the ultimate choice for custom sportswear. It allows for vibrant, permanent, all-over prints that won't fade, crack, or peel. Perfect for teams who want to stand out with unique, complex designs.
-          </motion.p>
+const anatomySpecs = [
+  {
+    id: "ink",
+    label: "Dye-Infused Ink",
+    detail: "Heat-infused inks bond permanently with polyester fibers—zero cracking, peeling, or fading after 50+ washes.",
+  },
+  {
+    id: "mesh",
+    label: "Micro-Mesh Knit",
+    detail: "160–220 GSM moisture-wicking athletic knit engineered for airflow and peak game-day comfort.",
+  },
+  {
+    id: "seams",
+    label: "Flatlock Seams",
+    detail: "Chafe-free, high-tension stitching built to withstand intense athletic movement.",
+  },
+  {
+    id: "crest",
+    label: "Custom Crests",
+    detail: "Optional embroidered, woven, or 3D PVC crests seamlessly integrated with your kit.",
+  },
+];
 
-          <div className="mt-12 grid sm:grid-cols-2 gap-8">
-            {benefits.map((b, i) => {
+export default function SublimationHighlight() {
+  const [activeSpec, setActiveSpec] = useState(anatomySpecs[0]);
+
+  return (
+    <section id="sublimation" className="py-24 md:py-32 bg-primary bg-editorial-grid-dark text-white relative overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-start">
+        {/* Left Column */}
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-[1.5px] bg-accent" />
+            <span className="text-xs font-bold text-accent uppercase tracking-[0.24em]">
+              Our Specialty
+            </span>
+          </div>
+          <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4 leading-[1.08] tracking-tight">
+            Professional <span className="text-gradient-gold">Sublimation</span> Printing
+          </h2>
+          <p className="mt-6 text-base md:text-lg text-white/65 leading-relaxed">
+            Sublimation is the ultimate choice for custom sportswear. It allows for vibrant, permanent, all-over prints that won&apos;t fade, crack, or peel. Perfect for teams who want to stand out with unique, complex designs.
+          </p>
+
+          <div className="mt-10 grid sm:grid-cols-2 border-t border-l border-white/10">
+            {benefits.map((b) => {
               const Icon = b.icon;
               return (
-                <motion.div key={b.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex flex-col gap-3">
-                  <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-accent border border-accent/30">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-heading text-xl font-bold">{b.title}</h3>
-                  <p className="text-sm text-white/50 leading-relaxed">{b.desc}</p>
-                </motion.div>
+                <div
+                  key={b.title}
+                  className="p-6 border-r border-b border-white/10 hover:bg-white/[0.03] transition-colors"
+                >
+                  <Icon className="w-5 h-5 text-accent mb-4" />
+                  <h3 className="font-heading text-lg font-bold text-white">{b.title}</h3>
+                  <p className="text-sm text-white/55 mt-2 leading-relaxed">{b.desc}</p>
+                </div>
               );
             })}
           </div>
 
-          <a href="#contact" className="group inline-flex items-center gap-2 bg-gradient-to-r from-accent to-yellow-600 text-primary px-8 py-4 rounded-full font-bold mt-12 hover:shadow-gold-glow transition-all duration-300 hover:scale-105">
+          <a
+            href="#contact"
+            className="group btn-shimmer inline-flex items-center gap-2.5 bg-accent hover:bg-yellow-500 text-primary px-8 py-4 text-xs uppercase tracking-[0.16em] font-extrabold mt-10 transition-colors"
+          >
             Request Sublimation Quote
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative h-[750px] hidden lg:block">
-          <div className="absolute inset-0 grid grid-rows-2 gap-6">
-            {/* Top - Printing machine image */}
-            <div className="rounded-[2rem] overflow-hidden shadow-luxury border border-white/10 bg-primary relative">
-              <img src="/images/sublimationprinting.jpeg" alt="Sublimation Printing Machine" className="w-full h-full object-cover" />
-              <div className="absolute top-4 left-4 w-56 rounded-2xl glass p-4 z-10">
-                <p className="text-xs text-white/80 leading-relaxed">
-                  <span className="text-accent font-bold">How it works:</span> Heat transfers dye directly into fabric fibers, creating permanent, vibrant designs that never crack or fade.
-                </p>
-              </div>
+        {/* Right Column: Editorial Machine + Interactive Kit Anatomy */}
+        <div className="space-y-6">
+          <div className="border border-white/12 bg-black overflow-hidden">
+            <div className="relative h-64 overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/sublimationprinting.jpeg"
+                alt="Sublimation Printing Machine"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             </div>
-            
-            {/* Bottom - Floating shirts box */}
-            <div className="rounded-[2rem] overflow-hidden shadow-luxury border border-white/10 bg-primary relative">
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                whileHover={{ scale: 1.05, rotate: [0, -5, 5, 0] }}
-                className="absolute top-16 left-8 w-48 h-48 rounded-2xl overflow-hidden shadow-luxury border border-white/20 bg-primary animate-float cursor-pointer"
-              >
-                <img src="/images/moving1.webp" alt="Sublimated Shirt 1" className="w-full h-full object-contain p-3" />
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                whileHover={{ scale: 1.05, rotate: [0, -5, 5, 0] }}
-                className="absolute top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-2xl overflow-hidden shadow-luxury border border-white/20 bg-primary animate-float cursor-pointer"
-                style={{ animationDelay: '1s' }}
-              >
-                <img src="/images/moving2.webp" alt="Sublimated Shirt 2" className="w-full h-full object-contain p-3" />
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                whileHover={{ scale: 1.05, rotate: [0, -5, 5, 0] }}
-                className="absolute top-16 right-8 w-48 h-48 rounded-2xl overflow-hidden shadow-luxury border border-white/20 bg-primary animate-float cursor-pointer"
-                style={{ animationDelay: '2s' }}
-              >
-                <img src="/images/moving3.webp" alt="Sublimated Shirt 3" className="w-full h-full object-contain p-3" />
-              </motion.div>
+            <div className="p-5 border-t border-white/10 text-xs text-white/75 leading-relaxed">
+              <span className="text-accent font-bold uppercase tracking-wider mr-2">
+                How It Works:
+              </span>
+              Heat transfers dye directly into fabric fibers, creating permanent, vibrant designs that never crack or fade.
             </div>
           </div>
 
-          {/* Text card - outside the grid, below everything */}
-          <div className="absolute -bottom-40 left-0 right-0 w-full rounded-2xl glass p-4 z-10">
-            <p className="text-xs text-white/80 leading-relaxed text-center max-w-4xl mx-auto">
-              <span className="text-accent font-bold">Purchase Straight from the Manufacturer</span><br /><br />
-              Don't overpay—go right to the source! We're the manufacturer, delivering high-end, custom sportswear at incredible value. Skip the middlemen and hidden fees for pro-grade gear designed your way. Request a free quote today for factory-direct pricing with zero middleman markups.
-            </p>
+          <div className="border border-accent/30 bg-white/[0.02] p-6">
+            <div className="flex items-center justify-between mb-5">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+                Kit Engineering Breakdown
+              </span>
+              <span className="text-[11px] text-white/45">Select a layer</span>
+            </div>
+
+            <div className="grid sm:grid-cols-[0.9fr_1.1fr] gap-6 items-center">
+              <div className="h-52 bg-black/50 border border-white/10 flex items-center justify-center p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/moving1.webp"
+                  alt="Sublimated Jersey Breakdown"
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-44 w-auto object-contain"
+                />
+              </div>
+
+              <div>
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  {anatomySpecs.map((spec) => {
+                    const active = activeSpec.id === spec.id;
+                    return (
+                      <button
+                        key={spec.id}
+                        type="button"
+                        onClick={() => setActiveSpec(spec)}
+                        className={`px-3 py-2 text-left text-xs font-bold border transition-colors cursor-pointer ${
+                          active
+                            ? "bg-accent text-primary border-accent"
+                            : "bg-transparent text-white/70 border-white/15 hover:border-white/40"
+                        }`}
+                      >
+                        {spec.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSpec.id}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                    className="p-4 border border-white/10 bg-black/40"
+                  >
+                    <div className="flex items-center gap-2 text-accent font-heading font-bold text-xs uppercase tracking-wider">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {activeSpec.label}
+                    </div>
+                    <p className="text-xs text-white/70 mt-2 leading-relaxed">
+                      {activeSpec.detail}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-white/10 text-xs text-white/70 leading-relaxed">
+              <span className="text-accent font-bold">Direct Manufacturing Value: </span>
+              Skip the middlemen and hidden fees for pro-grade gear designed your way. Request a free quote today for factory-direct pricing.
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-

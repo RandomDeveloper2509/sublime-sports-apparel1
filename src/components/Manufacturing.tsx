@@ -1,41 +1,83 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { PenTool, CheckCircle, Factory, Search, Truck } from "lucide-react";
 
 const steps = [
-  { icon: PenTool, title: "Design Consultation", desc: "We collaborate to bring your vision to life." },
-  { icon: CheckCircle, title: "Sample Approval", desc: "Review physical samples before bulk." },
-  { icon: Factory, title: "Production", desc: "State-of-the-art sublimation begins." },
-  { icon: Search, title: "Quality Inspection", desc: "Rigorous quality checks on every piece." },
-  { icon: Truck, title: "Worldwide Delivery", desc: "Fast, tracked shipping to your door." },
+  { icon: PenTool, title: "Design Consultation", desc: "We collaborate to bring your vision to life.", tag: "24–48h Mockup" },
+  { icon: CheckCircle, title: "Sample Approval", desc: "Review digital or physical samples before bulk.", tag: "Client Sign-Off" },
+  { icon: Factory, title: "Production", desc: "State-of-the-art sublimation and stitching begins.", tag: "2–5 Weeks" },
+  { icon: Search, title: "Quality Inspection", desc: "Rigorous multi-point checks on every piece.", tag: "Zero-Defect QC" },
+  { icon: Truck, title: "Worldwide Delivery", desc: "Fast, tracked shipping to your door.", tag: "5–10 Days Ship" },
 ];
 
 export default function Manufacturing() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 75%", "end 65%"],
+  });
+  const lineWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
   return (
-    <section id="manufacturing" className="py-32 bg-primary text-white overflow-hidden relative">
-      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent"></div>
+    <section id="manufacturing" ref={containerRef} className="py-24 md:py-32 bg-primary bg-editorial-grid-dark text-white overflow-hidden relative">
       <div className="relative max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-24">
-          <span className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">The Process</span>
-          <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4">Our Manufacturing Journey</h2>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 pb-8 border-b border-white/10 gap-6">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-accent" />
+              <span className="text-xs font-bold text-accent uppercase tracking-[0.24em]">
+                The Process
+              </span>
+            </div>
+            <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4 tracking-tight">
+              Our Manufacturing Journey
+            </h2>
+          </div>
+          <p className="text-white/55 text-sm md:text-base max-w-sm">
+            Five disciplined stages from initial concept to tracked global delivery.
+          </p>
         </div>
 
         <div className="relative">
-          <div className="hidden lg:block absolute top-12 left-0 w-full h-[2px] bg-white/10">
-            <motion.div initial={{ width: 0 }} whileInView={{ width: "100%" }} viewport={{ once: true }} transition={{ duration: 2, ease: "easeInOut" }} className="h-full bg-gradient-to-r from-accent to-yellow-600" />
+          {/* Scroll-linked Gold Progress Line */}
+          <div className="hidden lg:block absolute top-8 left-0 right-0 h-[1px] bg-white/15">
+            <motion.div
+              style={{ width: lineWidth }}
+              className="h-full bg-accent"
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-16 lg:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-6">
             {steps.map((step, i) => {
               const Icon = step.icon;
               return (
-                <motion.div key={step.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.2 }} className="relative flex flex-col items-center text-center">
-                  <div className="relative z-10 w-24 h-24 rounded-full bg-primary border-2 border-accent flex items-center justify-center mb-8 group hover:bg-accent transition-colors duration-300 cursor-default shadow-gold-glow">
-                    <Icon className="w-8 h-8 text-accent group-hover:text-primary transition-colors duration-300" />
-                    <span className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-primary text-sm font-bold flex items-center justify-center border-4 border-primary shadow-luxury">{i+1}</span>
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  className="relative flex flex-col"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="relative z-10 w-16 h-16 bg-primary border border-accent flex items-center justify-center group hover:bg-accent transition-colors duration-300">
+                      <Icon className="w-6 h-6 text-accent group-hover:text-primary transition-colors duration-300" />
+                    </div>
+                    <span className="font-heading text-3xl font-extrabold text-white/15">
+                      0{i + 1}
+                    </span>
                   </div>
-                  <h3 className="font-heading font-bold text-xl mb-3">{step.title}</h3>
-                  <p className="text-sm text-white/50 max-w-[220px] leading-relaxed">{step.desc}</p>
+
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent mb-2">
+                    {step.tag}
+                  </span>
+                  <h3 className="font-heading font-bold text-xl text-white mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-white/55 leading-relaxed">
+                    {step.desc}
+                  </p>
                 </motion.div>
               );
             })}
@@ -45,4 +87,3 @@ export default function Manufacturing() {
     </section>
   );
 }
-

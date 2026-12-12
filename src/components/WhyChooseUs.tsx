@@ -1,44 +1,94 @@
 "use client";
 import { motion } from "framer-motion";
-import { Gem, Clock, Globe, DollarSign, Users, Palette, Heart } from "lucide-react";
+import { Gem, Clock, Globe, DollarSign, Users, Palette, Heart, ArrowUpRight } from "lucide-react";
 
 const features = [
-  { icon: Gem, title: "High Quality Materials", desc: "We source only the finest fabrics." },
-  { icon: Clock, title: "Fast Turnaround", desc: "Quick production without compromise." },
-  { icon: Globe, title: "Worldwide Shipping", desc: "Reliable global delivery." },
-  { icon: DollarSign, title: "Affordable Pricing", desc: "Competitive B2B rates." },
-  { icon: Users, title: "Experienced Team", desc: "15+ years of expertise." },
-  { icon: Palette, title: "Custom Designs", desc: "Full creative control." },
-  { icon: Heart, title: "100% Satisfaction", desc: "We don't stop until you love it." },
+  { icon: Gem, title: "High Quality Materials", desc: "We source only the finest athletic fabrics built for durability." },
+  { icon: Clock, title: "Fast Turnaround", desc: "Reliable 2–3 week patch and 3–5 week apparel production." },
+  { icon: Globe, title: "Worldwide Shipping", desc: "Tracked global courier delivery to the US, Canada, and beyond." },
+  { icon: DollarSign, title: "Affordable Pricing", desc: "Competitive B2B rates with zero middleman markups." },
+  { icon: Users, title: "Experienced Team", desc: "15+ years of custom sportswear and patch expertise." },
+  { icon: Palette, title: "Custom Designs", desc: "Full creative control over colors, cuts, logos, and numbering." },
+  { icon: Heart, title: "100% Satisfaction", desc: "We don't stop until every piece meets your approved mockup." },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-32 bg-light-gray">
+    <section className="py-24 md:py-32 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-sm font-semibold text-accent uppercase tracking-[0.2em]">Why Choose Us</span>
-          <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4">The Sublime Advantage</h2>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 pb-8 border-b border-black/10 gap-6">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-accent" />
+              <span className="text-xs font-bold text-accent uppercase tracking-[0.24em]">
+                Why Choose Us
+              </span>
+            </div>
+            <h2 className="font-heading text-4xl md:text-6xl font-extrabold mt-4 tracking-tight text-primary">
+              The Sublime Advantage
+            </h2>
+          </div>
+          <p className="text-primary/60 text-base max-w-md font-playfair italic">
+            Built for teams, clubs, and brands that refuse to compromise on fit, color accuracy, or delivery reliability.
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Architectural Bento Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-black/10 bg-white">
           {features.map((f, i) => {
             const Icon = f.icon;
             return (
-              <motion.div key={f.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }} whileHover={{ y: -8 }} className="bg-white p-8 rounded-2xl shadow-luxury hover:shadow-gold-glow transition-shadow duration-300 border border-black/5">
-                <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center mb-6">
-                  <Icon className="w-7 h-7 text-accent" />
+              <motion.div
+                key={f.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.04 }}
+                className="group p-8 border-r border-b border-black/10 hover:bg-secondary transition-colors duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="w-11 h-11 bg-primary flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-accent" />
+                    </div>
+                    <span className="text-xs font-bold text-primary/25 font-heading">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-heading font-bold text-xl text-primary mb-2.5 group-hover:text-accent transition-colors">
+                    {f.title}
+                  </h3>
+                  <p className="text-sm text-primary/60 leading-relaxed">{f.desc}</p>
                 </div>
-                <h3 className="font-heading font-bold text-xl mb-2">{f.title}</h3>
-                <p className="text-sm text-primary/50 leading-relaxed">{f.desc}</p>
               </motion.div>
             );
           })}
-          
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.35 }} className="bg-gradient-to-br from-primary to-black p-8 rounded-2xl text-white flex flex-col justify-center items-center text-center shadow-luxury border border-accent/20">
-            <h3 className="font-heading font-bold text-2xl mb-6">Ready to start?</h3>
-            <a href="#contact" className="bg-gradient-to-r from-accent to-yellow-600 text-primary px-8 py-3 rounded-full text-sm font-bold hover:scale-105 transition-transform">
+
+          {/* Featured Dark CTA Cell */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: 0.28 }}
+            className="p-8 bg-primary text-white border-r border-b border-black/10 flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+                Next Step
+              </span>
+              <h3 className="font-heading font-bold text-2xl mt-3 mb-3">
+                Ready to Start Your Order?
+              </h3>
+              <p className="text-sm text-white/60 leading-relaxed">
+                Send your artwork or concept and receive a custom mockup &amp; quote within 24 hours.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="mt-8 inline-flex items-center justify-between px-5 py-3.5 bg-accent hover:bg-yellow-500 text-primary text-xs font-extrabold uppercase tracking-[0.16em] transition-colors"
+            >
               Get Free Quote
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </motion.div>
         </div>
@@ -46,4 +96,3 @@ export default function WhyChooseUs() {
     </section>
   );
 }
-
