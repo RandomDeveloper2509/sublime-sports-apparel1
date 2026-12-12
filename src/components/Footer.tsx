@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="bg-primary text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-[1.4fr_0.8fr_0.9fr_0.9fr_1.1fr] md:grid-cols-2 gap-12">
+      <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-[1.25fr_0.75fr_0.85fr_0.8fr_1.35fr] md:grid-cols-2 gap-10">
         {/* Brand Column */}
         <div>
           <a href="/" className="inline-block mb-6">
@@ -79,8 +79,11 @@ export default function Footer() {
           <ul className="space-y-4 text-white/70 text-sm">
             <li className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-accent mt-1 flex-shrink-0" />
-              <a href="mailto:sales@sublimesportsapparel.net" className="hover:text-accent transition-colors break-all">
-                Email: sales@sublimesportsapparel.net
+              <a
+                href="mailto:sales@sublimesportsapparel.net"
+                className="hover:text-accent transition-colors whitespace-nowrap"
+              >
+                sales@sublimesportsapparel.net
               </a>
             </li>
             <li className="flex items-start gap-3">
